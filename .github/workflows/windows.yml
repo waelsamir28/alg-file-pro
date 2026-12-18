@@ -30,6 +30,10 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
+      - name: Install NSIS
+        run: choco install nsis -y
+        shell: pwsh
+
       - name: Install and Build Frontend
         run: |
           if (Test-Path package.json) {
@@ -54,6 +58,7 @@ jobs:
       - name: Build NSIS Windows Installer
         run: |
           if (Test-Path installer/installer.nsi) {
+            $env:PATH += ";C:\Program Files (x86)\NSIS"
             makensis installer/installer.nsi
             Copy-Item -Path installer/ALG-FILE-PRO-Setup-x64.exe -Destination artifacts/release/ALG-FILE-PRO-Setup-x64.exe -Force
           }
